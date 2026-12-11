@@ -1,0 +1,796 @@
+
+/* =====================================
+   1. CONFIGURATION DES THEMES
+===================================== */
+
+.app {
+  --bg: #ffffff;
+  --surface: #f8f9fc;
+  --text: #252938;
+  --muted: #89909e;
+  --border: #e5e7eb;
+  --primary: #8174d9;
+  --secondary: #f39b75;
+  --success: #39a77a;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* DARK */
+
+.app[data-theme="dark"] {
+  --bg: #191b29;
+  --surface: #25283a;
+  --text: #f3f4f8;
+  --muted: #a5a8b8;
+  --border: #383c50;
+  --primary: #9585f4;
+  --secondary: #e58b69;
+  --success: #48c69a;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* CUPCAKE */
+
+.app[data-theme="cupcake"] {
+  --bg: #faf7f5;
+  --surface: #ffffff;
+  --text: #291b28;
+  --muted: #9b8494;
+  --border: #eadde6;
+  --primary: #65c3c8;
+  --secondary: #e96d7b;
+  --success: #55ad83;
+}
+
+/* BUMBLEBEE */
+
+.app[data-theme="bumblebee"] {
+  --bg: #ffffff;
+  --surface: #fffbea;
+  --text: #252525;
+  --muted: #777777;
+  --border: #e8dfbd;
+  --primary: #e0a800;
+  --secondary: #f5a623;
+  --success: #64a66b;
+}
+
+/* EMERALD */
+
+.app[data-theme="emerald"] {
+  --bg: #ffffff;
+  --surface: #f0faf5;
+  --text: #18352b;
+  --muted: #758e83;
+  --border: #d4e9dd;
+  --primary: #36a779;
+  --secondary: #e9a23b;
+  --success: #219b69;
+}
+
+/* CORPORATE */
+
+.app[data-theme="corporate"] {
+  --bg: #ffffff;
+  --surface: #f3f6fa;
+  --text: #202b3c;
+  --muted: #748195;
+  --border: #dce3ec;
+  --primary: #4b6bfb;
+  --secondary: #e36d75;
+  --success: #269b72;
+}
+
+/* SYNTHWAVE */
+
+.app[data-theme="synthwave"] {
+  --bg: #1b1035;
+  --surface: #2c1c50;
+  --text: #f8eaff;
+  --muted: #c0a5d7;
+  --border: #533d79;
+  --primary: #e779c1;
+  --secondary: #58c7f3;
+  --success: #5ee0b5;
+}
+
+/* RETRO */
+
+.app[data-theme="retro"] {
+  --bg: #e9e2c5;
+  --surface: #f5efd9;
+  --text: #29251c;
+  --muted: #817966;
+  --border: #d0c5a4;
+  --primary: #a55d35;
+  --secondary: #b98b36;
+  --success: #638a4e;
+}
+
+/* CYBERPUNK */
+
+.app[data-theme="cyberpunk"] {
+  --bg: #fff9c7;
+  --surface: #fff1a8;
+  --text: #222222;
+  --muted: #766b4b;
+  --border: #e6d46d;
+  --primary: #ff4da6;
+  --secondary: #00b9d6;
+  --success: #54a95d;
+}
+
+/* VALENTINE */
+
+.app[data-theme="valentine"] {
+  --bg: #fff7f8;
+  --surface: #fff0f3;
+  --text: #632c40;
+  --muted: #aa8290;
+  --border: #f0d3dc;
+  --primary: #e96d9b;
+  --secondary: #a855a0;
+  --success: #64a67c;
+}
+
+/* HALLOWEEN */
+
+.app[data-theme="halloween"] {
+  --bg: #212121;
+  --surface: #303030;
+  --text: #ffffff;
+  --muted: #b8b8b8;
+  --border: #494949;
+  --primary: #f28c28;
+  --secondary: #9b59b6;
+  --success: #64bb75;
+}
+
+/* GARDEN */
+
+.app[data-theme="garden"] {
+  --bg: #f4f8f0;
+  --surface: #ffffff;
+  --text: #263b29;
+  --muted: #819282;
+  --border: #dce8d9;
+  --primary: #5b9d64;
+  --secondary: #e7a85a;
+  --success: #438c55;
+}
+
+
+/* =====================================
+   2. GENERAL
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+
+/* =====================================
+   3. NAVIGATION
+===================================== */
+
+.navbar {
+  height: 76px;
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: -0.5px;
+}
+
+.icon-button {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 25px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.icon-button:hover {
+  background: var(--surface);
+}
+
+.nav-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.sun-button {
+  font-size: 23px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+
+/* =====================================
+   4. MENU LATERAL DES THEMES
+===================================== */
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 10;
+  animation: fadeIn 0.2s ease;
+}
+
+.theme-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  max-width: 85%;
+  height: 100vh;
+  background: var(--surface);
+  color: var(--text);
+  z-index: 11;
+  padding: 25px;
+  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+  animation: slideIn 0.25s ease;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.sidebar-header h2 {
+  font-size: 25px;
+  margin: 0;
+}
+
+.close-button {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 22px;
+}
+
+.sidebar-description {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.theme-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.theme-option {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 18px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.theme-option:hover {
+  background: var(--border);
+}
+
+.theme-option.selected {
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+}
+
+
+/* =====================================
+   5. CONTENU PRINCIPAL
+===================================== */
+
+.main-content {
+  width: 92%;
+  max-width: 1400px;
+  margin: 35px auto 60px;
+  flex: 1;
+}
+
+.page-heading {
+  margin-bottom: 35px;
+}
+
+.page-heading h1 {
+  font-size: 34px;
+  margin: 0 0 10px;
+}
+
+.page-subtitle {
+  color: var(--muted);
+  margin: 0;
+  font-size: 15px;
+}
+
+
+/* =====================================
+   6. FORMULAIRE D'AJOUT
+===================================== */
+
+.add-task-container {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.add-task-container input {
+  flex: 1;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  font-size: 16px;
+  transition: border 0.2s;
+}
+
+.add-task-container input::placeholder {
+  color: var(--muted);
+}
+
+.add-task-container input:focus {
+  border-color: var(--primary);
+}
+
+.add-button {
+  padding: 0 28px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.add-button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+
+/* =====================================
+   7. STATISTIQUES
+===================================== */
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stat-card strong {
+  font-size: 27px;
+  color: var(--primary);
+}
+
+
+/* =====================================
+   8. FILTRES
+===================================== */
+
+.filter-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-container button {
+  padding: 10px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.filter-container button:hover {
+  border-color: var(--primary);
+}
+
+.filter-container button.filter-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+
+/* =====================================
+   9. LISTE DES TACHES
+===================================== */
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.task-item {
+  min-height: 125px;
+  padding: 25px 15px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  transition: background 0.2s;
+}
+
+.task-item:hover {
+  background: var(--surface);
+}
+
+.task-information h3 {
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+.task-information p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.task-item.completed .task-information h3 {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.task-item.completed {
+  opacity: 0.8;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.complete-button {
+  background: var(--secondary);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 22px;
+  font-weight: bold;
+  transition: opacity 0.2s;
+}
+
+.complete-button:hover {
+  opacity: 0.8;
+}
+
+.delete-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 12px 15px;
+}
+
+.delete-button:hover {
+  color: #e34c4c;
+  border-color: #e34c4c;
+}
+
+
+/* =====================================
+   10. AUCUNE TACHE
+===================================== */
+
+.empty-message {
+  text-align: center;
+  padding: 65px 20px;
+  color: var(--muted);
+}
+
+.empty-message span {
+  font-size: 45px;
+}
+
+.empty-message h3 {
+  font-size: 21px;
+  color: var(--text);
+}
+
+.empty-message p {
+  font-size: 14px;
+}
+
+
+/* =====================================
+   11. BARRE DE PROGRESSION
+===================================== */
+
+.progress-section {
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+}
+
+.progress-information {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.progress-information span {
+  color: var(--muted);
+}
+
+.progress-information strong {
+  color: var(--primary);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  border-radius: 20px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: var(--success);
+  transition: width 0.3s ease;
+}
+
+
+/* =====================================
+   12. FOOTER
+===================================== */
+
+.footer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 35px;
+  padding: 55px 5%;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.footer-column h2 {
+  font-size: 27px;
+  margin: 0;
+}
+
+.footer-column h3 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.footer-column p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.footer-column a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.footer-column a:hover {
+  color: var(--primary);
+}
+
+.social-icons {
+  display: flex;
+  gap: 20px;
+  font-size: 23px;
+}
+
+
+/* =====================================
+   13. ANIMATIONS
+===================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+
+/* =====================================
+   14. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 850px) {
+
+  .footer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 550px) {
+
+  .navbar {
+    padding: 0 15px;
+    height: 65px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .nav-left,
+  .nav-right {
+    gap: 8px;
+  }
+
+  .nav-counter {
+    font-size: 13px;
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .main-content {
+    margin-top: 25px;
+  }
+
+  .page-heading h1 {
+    font-size: 27px;
+  }
+
+  .add-task-container {
+    flex-direction: column;
+  }
+
+  .add-button {
+    padding: 15px;
+  }
+
+  .statistics {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-card span {
+    font-size: 12px;
+  }
+
+  .stat-card strong {
+    font-size: 22px;
+  }
+
+  .task-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .task-actions {
+    width: 100%;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+    padding: 35px 25px;
+  }
+
+}
